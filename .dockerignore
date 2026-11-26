@@ -1,0 +1,10 @@
+.git
+.env*
+.sandbox
+src/vendor
+devTools/core/vendor
+src/cache
+src/config
+src/log
+web/dist
+lib/confs/Conf.php

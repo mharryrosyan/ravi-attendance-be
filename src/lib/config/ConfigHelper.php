@@ -114,16 +114,10 @@ class ConfigHelper
      */
     private function getClientConfigs(): array
     {
-        $pathToProjectBase = $this->get(Config::BASE_DIR);
         $pathToSrcDir = $this->get(Config::SRC_DIR);
-        $pathToVueBuildDir = realpath($pathToProjectBase . '/web/dist');
-        $pathToBuildTimestampFile = realpath($pathToVueBuildDir . '/build');
         return [
-            'ohrm_client_dir' => realpath($pathToSrcDir . '/client'),
             Config::APP_TEMPLATE_DIR => realpath($pathToSrcDir . '/plugins/orangehrmCorePlugin/templates'),
-            'ohrm_vue_build_dir' => $pathToVueBuildDir,
-            Config::VUE_BUILD_TIMESTAMP => $pathToBuildTimestampFile
-                ? file_get_contents($pathToBuildTimestampFile) : '',
+            Config::VUE_BUILD_TIMESTAMP => getenv('ATTENDANCE_FE_REVISION') ?: '',
         ];
     }
 
