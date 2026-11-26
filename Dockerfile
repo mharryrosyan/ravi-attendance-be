@@ -4,7 +4,7 @@ LABEL ravi.project="attendance" ravi.role="php"
 WORKDIR /app
 COPY . /app/
 ENV COMPOSER_ALLOW_SUPERUSER=1
-RUN composer install -d src --no-interaction --prefer-dist \
+RUN test -s src/config/log_settings.php && composer install -d src --no-interaction --prefer-dist \
  && composer install -d devTools/core --no-interaction --prefer-dist \
  && composer check-platform-reqs -d src \
  && mkdir -p /public /app/src/cache /app/src/log /app/src/config /app/lib/confs/cryptokeys \

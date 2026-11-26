@@ -12,10 +12,10 @@ $config['database'] = array_merge($config['database'], [
     'hostName' => 'db', 'databaseName' => 'attendance', 'privilegedDatabasePassword' => $root,
     'useSameDbUserForOrangeHRM' => 'n', 'orangehrmDatabaseUser' => 'attendance_app', 'orangehrmDatabasePassword' => $app,
 ]);
-$config['admin']['adminPassword'] = $admin;
+$config['admin']['adminPassword'] = 'At!' . $admin;
 $config['admin']['registrationConsent'] = false;
 $config['organization']['name'] = 'Attendance Sandbox';
-$config['instance']['baseUrl'] = 'http://127.0.0.1:18742/attendance/index.php';
+$config['instance']['baseUrl'] = 'http://127.0.0.1:18743/attendance/index.php';
 umask(0077);
 file_put_contents($file, Yaml::dump($config));
 require __DIR__ . '/../installer/cli_install.php';
